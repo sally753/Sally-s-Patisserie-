@@ -20,5 +20,8 @@
 ## Admin
 `/admin.html` lists the latest 200 paid orders. "Ready" and "Out for delivery" send an SMS. Delivery fees are not charged online.
 
+## Bulk & Special Orders
+Enquiries appear in `/admin.html` and send an SMS alert to 0243049866. No payment is taken.
+
 ## Commands
 `npm run build`, `npm test`, `npm run dev` (needs a .env file).

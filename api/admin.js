@@ -20,7 +20,9 @@ async function sendSms(order, status) {
 export const GET = safe(async req => {
   const no = await denied(req); if (no) return no;
   const refs = await redis("ZREVRANGE", "orders", 0, 199);
-  return json({ orders: (await Promise.all(refs.map(getOrder))).filter(Boolean) });
+  const ids = await redis("ZREVRANGE", "enquiries", 0, 99);
+  const enquiries = await Promise.all(ids.map(async id => JSON.parse(await redis("GET", "enquiry:" + id))));
+  return json({ orders: (await Promise.all(refs.map(getOrder))).filter(Boolean), enquiries: enquiries.filter(Boolean) });
 });
 export const POST = safe(async req => {
   const no = await denied(req); if (no) return no;

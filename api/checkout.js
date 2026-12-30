@@ -18,7 +18,7 @@ export const POST = safe(async req => {
     const p = products.find(x => x.name === item);
     if (!p || !Number.isInteger(qty) || qty < 1 || qty > 500) return json({ error: "Check the items and quantities in your basket." }, 400);
     if (!(p.price > 0)) return json({ error: `${p.name} has no online price yet. Order it on WhatsApp.` }, 400);
-    lines.push({ name: p.name, qty, unit: Math.round(p.price * 100) });
+    lines.push({ name: p.pack ? `${p.name} (pack of ${p.pack})` : p.name, qty, unit: Math.round(p.price * 100) });
   }
   if (!lines.length) return json({ error: "Your basket is empty." }, 400);
   const amount = lines.reduce((s, l) => s + l.unit * l.qty, 0);

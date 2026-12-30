@@ -37,3 +37,7 @@ select{display:block;width:100%;font:400 16px Poppins;padding:11px;border:1px so
 dialog{border:0;border-radius:18px;padding:24px;max-width:min(420px,92vw);background:var(--cream);color:var(--ink);text-align:center}dialog::backdrop{background:#000a}dialog img{width:100%;border-radius:12px}
 .row{display:flex;gap:10px;align-items:center;border-bottom:1px solid #d9b69b;padding:8px 0}.row span{flex:1}.row input{width:70px;margin:0}.btn:disabled{opacity:.5;cursor:not-allowed}
 .view{display:block;position:absolute;inset:0;overflow:visible}
+.narrow{max-width:720px}#bulkok{background:#fff;padding:24px;border-radius:18px;border-top:4px solid var(--amber)}
+#lines{display:grid;gap:14px}.line{display:grid;gap:10px;min-width:0;margin:0;border:1px solid #c89a7c;border-radius:12px;padding:14px;background:var(--cream)}
+.btn.alt{background:var(--deep)}.drop{justify-self:start;background:none;border:0;padding:0;text-decoration:underline;color:var(--rust);cursor:pointer;font:inherit}
+.price{width:66px;height:66px;font-size:.66rem}
