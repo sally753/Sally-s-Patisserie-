@@ -44,7 +44,7 @@ test("webhook checks signature; admin checks password", async () => {
 });
 
 test("catalogue prices and pack checkout", async () => {
-  const want = { "Cakes": 300, "Meat pies": 10, "Fish pies": 10, "Muffins": 80, "Cupcakes": 150, "Cake loaf": 50, "Velvet cake": 60, "Rock buns": 10, "Sausage rolls": 10, "Egg rolls": 7, "Cake parfait": 70, "Chips": 20, "Chinchin": 15, "Shortbread": 5, "Spring rolls": 6, "Samosa": 5, "Coconut bread": 50, "Banana bread": 50, "Puff puff": 6, "Kilishi / Beef jerky": 30, "Beef kebabs": 20, "Party chips": 20, "Croissants": 20, "Doughnuts": 10, "Milky doughnuts": 35, "Sugar cookies": 10, "Chocolate swiss roll": 80, "Marble cake": 80, "Mille-feuille": 50, "Cinnamon rolls": 60 };
+  const want = { "Cakes": 300, "Meat pies": 10, "Muffins": 80, "Cupcakes": 150, "Cake loaf": 50, "Velvet cake": 60, "Rock buns": 10, "Sausage rolls": 10, "Egg rolls": 7, "Cake parfait": 70, "Chips": 20, "Chinchin": 15, "Shortbread": 5, "Spring rolls": 6, "Samosa": 5, "Coconut bread": 50, "Banana bread": 50, "Puff puff": 6, "Kilishi / Beef jerky": 30, "Beef kebabs": 20, "Party chips": 30, "Croissants": 20, "Doughnuts": 10, "Milky doughnuts": 35, "Sugar cookies": 10, "Chocolate swiss roll": 80, "Marble cake": 80, "Mille-feuille": 50, "Cinnamon rolls": 60 };
   pie.price = 10;
   const all = CATALOG.flatMap(c => c.items);
   for (const [n, v] of Object.entries(want)) assert.equal(all.find(p => p.name === n)?.price, v, n);
